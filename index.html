@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clock Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS for interactive map -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <h1>World Clock Dashboard</h1>
+                <button id="settingsBtn" class="settings-btn" title="Settings">⚙️</button>
+            </div>
+            <p class="timezone-info" id="timezoneInfo">Detecting timezone...</p>
+        </header>
+
+        <div class="settings-modal-overlay" id="settingsModalOverlay" aria-hidden="true">
+            <div class="settings-panel" id="settingsPanel">
+                <button id="timeFormatToggle" class="time-format-btn">Switch to 24H</button>
+                <button id="themeToggle" class="time-format-btn">Switch theme</button>
+                <button id="closeSettings" class="time-format-btn">Close</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Analog Clock Section -->
+            <section class="clock-section">
+                <div class="analog-clock-container">
+                    <canvas id="analogClock" width="300" height="300"></canvas>
+                    <div class="digital-clock-box">
+                        <div class="digital-clock" id="digitalClock">00:00</div>
+                        <div class="day-display" id="dayDisplay">Monday</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- World Map Section -->
+            <section class="map-section">
+                <h2>Interactive World Map</h2>
+                <div class="map-container">
+                    <div id="worldMap"></div>
+                </div>
+            </section>
+
+            <!-- Major Cities Section -->
+            <section class="cities-section">
+                <h2>Major Cities</h2>
+                <div class="cities-grid">
+                    <div class="city-clock">
+                        <h3>New York</h3>
+                        <div class="city-time" id="city-newyork">00:00:00</div>
+                        <p class="city-tz">America/New_York</p>
+                    </div>
+                    <div class="city-clock">
+                        <h3>London</h3>
+                        <div class="city-time" id="city-london">00:00:00</div>
+                        <p class="city-tz">Europe/London</p>
+                    </div>
+                    <div class="city-clock">
+                        <h3>Dubai</h3>
+                        <div class="city-time" id="city-dubai">00:00:00</div>
+                        <p class="city-tz">Asia/Dubai</p>
+                    </div>
+                    <div class="city-clock">
+                        <h3>Tokyo</h3>
+                        <div class="city-time" id="city-tokyo">00:00:00</div>
+                        <p class="city-tz">Asia/Tokyo</p>
+                    </div>
+                    <div class="city-clock">
+                        <h3>Sydney</h3>
+                        <div class="city-time" id="city-sydney">00:00:00</div>
+                        <p class="city-tz">Australia/Sydney</p>
+                    </div>
+                    <div class="city-clock">
+                        <h3>Delhi</h3>
+                        <div class="city-time" id="city-delhi">00:00:00</div>
+                        <p class="city-tz">Asia/Kolkata</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visit Log Section -->
+            <section class="log-section">
+                <h2>Recent Visitors</h2>
+                <div class="log-container">
+                    <ul class="visit-log" id="visitLog">
+                        <li class="no-visits">Loading visitor log...</li>
+                    </ul>
+                </div>
+                <button class="clear-log-btn" onclick="clearVisitLog()">Clear Log</button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 World Clock Dashboard. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
